@@ -1,0 +1,5 @@
+.DS_Store
+.env
+website/node_modules/
+website/.docusaurus/
+website/build/

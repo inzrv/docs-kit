@@ -1,0 +1,147 @@
+html:root {
+  --ifm-color-primary: #204edb;
+  --ifm-color-primary-dark: #1d46c5;
+  --ifm-color-primary-darker: #1b42ba;
+  --ifm-color-primary-darkest: #16379a;
+  --ifm-color-primary-light: #3260e1;
+  --ifm-color-primary-lighter: #3e69e3;
+  --ifm-color-primary-lightest: #6083e8;
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ifm-font-color-base: #2e3c52;
+  --ifm-heading-color: #111f37;
+  --ifm-heading-font-weight: 680;
+  --ifm-line-height-base: 1.7;
+  --ifm-code-font-size: 88%;
+  --ifm-pre-border-radius: 0.65rem;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: #47566e;
+  --ifm-menu-color-background-active: #edf3ff;
+  --ifm-toc-border-color: #e2e8f1;
+  --ifm-table-border-color: var(--ifm-toc-border-color);
+  --doc-sidebar-width: 276px;
+}
+
+html[data-theme='dark'] {
+  --ifm-color-primary: #91b5ff;
+  --ifm-color-primary-dark: #719fff;
+  --ifm-color-primary-darker: #6194ff;
+  --ifm-color-primary-darkest: #3174ff;
+  --ifm-color-primary-light: #b1cbff;
+  --ifm-color-primary-lighter: #c1d6ff;
+  --ifm-color-primary-lightest: #e1ebff;
+  --ifm-font-color-base: #d3dced;
+  --ifm-heading-color: #f0f5ff;
+  --ifm-menu-color: #b7c4da;
+  --ifm-toc-border-color: #303e54;
+  --ifm-menu-color-background-active: #1b3058;
+  --ifm-background-color: #101725;
+  --ifm-navbar-background-color: #101725;
+  --ifm-background-surface-color: #192335;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.navbar__title,
+.markdown h1,
+.markdown h2 {
+  letter-spacing: -0.035em;
+}
+
+.navbar__link,
+.menu__link {
+  font-size: 0.92rem;
+}
+
+.menu__list-item-collapsible > .menu__link {
+  font-weight: 650;
+  color: var(--ifm-heading-color);
+}
+
+.theme-doc-sidebar-menu > .menu__list-item {
+  margin-block: 0.7rem;
+}
+
+.markdown h1:first-child {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  line-height: 1.16;
+}
+
+.markdown h2 {
+  font-size: 1.65rem;
+}
+
+.markdown table {
+  font-size: 0.94rem;
+}
+
+.markdown .docusaurus-mermaid-container {
+  overflow-x: auto;
+  text-align: center;
+  margin-block: 1.75rem;
+}
+
+@media (min-width: 997px) {
+  .theme-doc-markdown {
+    padding-top: 0.5rem;
+  }
+
+  .theme-doc-markdown,
+  .theme-doc-breadcrumbs,
+  .pagination-nav {
+    margin-inline: 1.5rem;
+  }
+}
+
+/* The overview keeps its navigation links readable as a plain Markdown list. */
+.docs-doc-id-index .theme-doc-markdown > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 2rem;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .docs-doc-id-index .theme-doc-markdown > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul > li {
+  position: relative;
+  padding: 1.15rem 1.25rem;
+  margin: 0;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 0.8rem;
+  font-size: 0.96rem;
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul > li:is(:hover, :focus-within) {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-menu-color-background-active);
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul a {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.docs-doc-id-index .theme-doc-markdown > ul a::after {
+  content: " →";
+}
